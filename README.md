@@ -1,5 +1,7 @@
 # Golang Employee API
 
+[![Go CI](https://github.com/VenkateshKrishnamoorthy89/golang-employee-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/VenkateshKrishnamoorthy89/golang-employee-api/actions/workflows/ci.yml)
+
 A Go portfolio project for employee management. It implements paginated employee CRUD, PostgreSQL-backed users, bcrypt password hashing, JWT authentication and role-based access, and Redis-backed refresh rotation and list caching. It also demonstrates validated configuration, explicit dependency wiring, versioned SQL migrations, and graceful HTTP shutdown.
 
 ## Stack and architecture
@@ -122,6 +124,10 @@ Keep this project on loopback and off unrestricted public networks. It has no lo
 List caching is best-effort. Entries expire after 60 seconds, and a failed generation update can leave a stale page until its TTL expires. Readiness requires both dependencies even though list requests can fall back to PostgreSQL during Redis cache failures. The Compose stack uses unencrypted database connections on its private network.
 
 This project grew out of Go learning exercises by a Java developer. AI assistance supported implementation, review, testing, and documentation during that learning process.
+
+## Related project
+
+Explore the standalone concurrency, HTTP, gRPC, persistence and benchmarking exercises in the [Go Learning Lab](https://github.com/VenkateshKrishnamoorthy89/golang-learning-lab).
 
 ## License
 
